@@ -1,0 +1,248 @@
+.iframe-widget-wrapper {
+  padding: 24px;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.iframe-widget-card {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #dadce0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.iframe-header {
+  padding: 16px 20px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #dadce0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.iframe-title-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.iframe-icon {
+  color: #1a73e8;
+}
+
+.iframe-title-block h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #202124;
+}
+
+.iframe-title-block p {
+  margin: 2px 0 0 0;
+  font-size: 0.8rem;
+  color: #5f6368;
+}
+
+.iframe-status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.iframe-status-tag.ready {
+  background: #e6f4ea;
+  color: #137333;
+}
+
+.iframe-status-tag.connecting {
+  background: #fef7e0;
+  color: #b06000;
+}
+
+.iframe-controls {
+  padding: 14px 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #ebebeb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.select-note-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: #3c4043;
+}
+
+.select-note-control select {
+  padding: 6px 10px;
+  border: 1px solid #dadce0;
+  border-radius: 6px;
+  outline: none;
+  font-size: 0.85rem;
+  color: #202124;
+  background: #fff;
+}
+
+.iframe-btn-group {
+  display: flex;
+  gap: 8px;
+}
+
+.iframe-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid #dadce0;
+  background: #ffffff;
+  color: #3c4043;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.iframe-action-btn:hover {
+  background: #f1f3f4;
+}
+
+.iframe-action-btn.primary {
+  background: #1a73e8;
+  color: #ffffff;
+  border-color: #1a73e8;
+}
+
+.iframe-action-btn.primary:hover {
+  background: #1557b0;
+}
+
+.iframe-display-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 400px;
+}
+
+@media (max-width: 800px) {
+  .iframe-display-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.iframe-frame-container {
+  border-right: 1px solid #dadce0;
+  display: flex;
+  flex-direction: column;
+}
+
+.frame-bar {
+  background: #ebebeb;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid #dadce0;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot.red { background: #ea4335; }
+.dot.yellow { background: #fbbc05; }
+.dot.green { background: #34a853; }
+
+.frame-url {
+  font-family: monospace;
+  font-size: 0.72rem;
+  color: #5f6368;
+  margin-left: 8px;
+}
+
+.embedded-iframe {
+  flex: 1;
+  width: 100%;
+  height: 380px;
+  border: none;
+}
+
+.iframe-log-panel {
+  display: flex;
+  flex-direction: column;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+.log-panel-header {
+  padding: 8px 14px;
+  background: #252526;
+  border-bottom: 1px solid #333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #9cdcfe;
+}
+
+.clear-log-btn {
+  background: transparent;
+  border: none;
+  color: #858585;
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+
+.clear-log-btn:hover {
+  color: #d4d4d4;
+}
+
+.log-list {
+  padding: 12px;
+  overflow-y: auto;
+  max-height: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.75rem;
+}
+
+.log-entry {
+  display: flex;
+  gap: 8px;
+  line-height: 1.4;
+}
+
+.log-entry.out {
+  color: #4ec9b0;
+}
+
+.log-entry.in {
+  color: #ce9178;
+}
+
+.log-time {
+  color: #6a9955;
+}
+
+.log-arrow {
+  font-weight: bold;
+}
+
+.empty-logs {
+  color: #6a9955;
+  font-style: italic;
+  padding: 20px 0;
+  text-align: center;
+}

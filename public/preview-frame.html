@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fundoo Note iFrame Widget</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #fafafa;
+      color: #202124;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      box-sizing: border-box;
+    }
+    .widget-container {
+      background: #ffffff;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #1a73e8;
+      background: #e8f0fe;
+      padding: 2px 8px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      align-self: flex-start;
+    }
+    h3 {
+      margin: 0 0 8px 0;
+      font-size: 16px;
+      color: #202124;
+    }
+    p {
+      margin: 0 0 12px 0;
+      font-size: 13px;
+      color: #5f6368;
+      line-height: 1.5;
+      flex: 1;
+    }
+    .collab-badge {
+      font-size: 11px;
+      background: #f1f3f4;
+      padding: 3px 6px;
+      border-radius: 4px;
+      color: #3c4043;
+      margin-bottom: 12px;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      border-top: 1px solid #eee;
+      padding-top: 10px;
+    }
+    button {
+      background: #1a73e8;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button:hover {
+      background: #1557b0;
+    }
+    .secondary-btn {
+      background: #f1f3f4;
+      color: #3c4043;
+    }
+    .secondary-btn:hover {
+      background: #e8eaed;
+    }
+    .log-stream {
+      margin-top: 8px;
+      font-family: monospace;
+      font-size: 11px;
+      color: #70757a;
+      background: #f8f9fa;
+      padding: 6px;
+      border-radius: 4px;
+      max-height: 48px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="widget-container" id="widgetCard">
+    <span class="badge">Isolated iFrame Environment</span>
+    <h3 id="noteTitle">Waiting for Note from Parent...</h3>
+    <p id="noteDesc">Use the parent app to transmit notes via window.postMessage.</p>
+    <div id="collabArea" class="collab-badge">Collaborators: None</div>
+    
+    <div class="actions">
+      <button id="sendAckBtn">Send Quick Note to Parent</button>
+      <button id="pingParentBtn" class="secondary-btn">Ping Parent</button>
+    </div>
+
+    <div class="log-stream" id="logStream">postMessage listener initialized.</div>
+  </div>
+
+  <script>
+    let currentNote = null;
+    const titleEl = document.getElementById('noteTitle');
+    const descEl = document.getElementById('noteDesc');
+    const cardEl = document.getElementById('widgetCard');
+    const collabEl = document.getElementById('collabArea');
+    const logEl = document.getElementById('logStream');
+
+    function log(msg) {
+      logEl.innerText = '[' + new Date().toLocaleTimeString() + '] ' + msg;
+    }
+
+    // Sub-Topic: iFrames with postMessage
+    // Listen for incoming postMessage from parent window
+    window.addEventListener('message', function(event) {
+      // Validate origin if in production, or accept messages
+      const data = event.data;
+      if (!data || !data.type) return;
+
+      if (data.type === 'SYNC_NOTE') {
+        currentNote = data.payload;
+        titleEl.innerText = currentNote.title || 'Untitled';
+        descEl.innerText = currentNote.description || 'No description';
+        cardEl.style.backgroundColor = currentNote.color || '#ffffff';
+        
+        const count = currentNote.collaborators ? currentNote.collaborators.length : 0;
+        collabEl.innerText = 'Collaborators: ' + count + (count > 0 ? ' shared' : ' (none)');
+        log('Received SYNC_NOTE: ' + currentNote.title);
+
+        // Acknowledge receipt back to parent
+        window.parent.postMessage({
+          type: 'SYNC_ACK',
+          noteId: currentNote.id,
+          timestamp: Date.now()
+        }, '*');
+      } else if (data.type === 'PARENT_PING') {
+        log('Received PING from parent window.');
+        window.parent.postMessage({
+          type: 'PONG',
+          timestamp: Date.now()
+        }, '*');
+      }
+    });
+
+    // Send edits from iframe back to parent via postMessage
+    document.getElementById('sendAckBtn').addEventListener('click', function() {
+      if (!currentNote) {
+        log('No note loaded yet to edit.');
+        return;
+      }
+      const updatedTitle = currentNote.title + ' [iFrame Sync ⭐]';
+      window.parent.postMessage({
+        type: 'NOTE_EDITED_BY_IFRAME',
+        noteId: currentNote.id,
+        newTitle: updatedTitle,
+        timestamp: Date.now()
+      }, '*');
+      log('Sent NOTE_EDITED_BY_IFRAME to parent.');
+    });
+
+    document.getElementById('pingParentBtn').addEventListener('click', function() {
+      window.parent.postMessage({
+        type: 'IFRAME_PING',
+        timestamp: Date.now()
+      }, '*');
+      log('Sent IFRAME_PING to parent.');
+    });
+
+    // Notify parent that iframe widget is mounted and ready
+    window.parent.postMessage({ type: 'IFRAME_READY' }, '*');
+  </script>
+</body>
+</html>

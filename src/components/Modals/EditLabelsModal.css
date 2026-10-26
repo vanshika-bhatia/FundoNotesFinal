@@ -1,0 +1,156 @@
+.labels-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  backdrop-filter: blur(2px);
+  animation: fadeIn 0.15s ease-out;
+}
+
+.labels-modal-card {
+  background: #ffffff;
+  width: 90%;
+  max-width: 380px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: scaleUp 0.18s ease-out;
+}
+
+.labels-modal-header {
+  padding: 16px 20px 10px 20px;
+}
+
+.labels-modal-header h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #202124;
+}
+
+.labels-modal-body {
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.create-label-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 6px;
+}
+
+.create-label-input,
+.edit-label-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  color: #202124;
+  font-family: inherit;
+}
+
+.edit-label-input {
+  border-bottom: 1px solid #1a73e8;
+  padding: 2px 0;
+}
+
+.label-action-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #5f6368;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  transition: all 0.15s;
+}
+
+.label-action-btn:hover {
+  background-color: #f1f3f4;
+  color: #202124;
+}
+
+.label-action-btn.primary-btn {
+  color: #1a73e8;
+}
+
+.label-action-btn.danger-btn,
+.label-action-btn.danger-hover:hover {
+  color: #d93025;
+}
+
+.labels-scroll-list {
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label-item-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.label-icon-wrapper {
+  color: #5f6368;
+  display: flex;
+  align-items: center;
+  width: 28px;
+  justify-content: center;
+}
+
+.label-name-text {
+  flex: 1;
+  font-size: 0.88rem;
+  color: #3c4043;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.label-actions-end {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.labels-modal-footer {
+  padding: 12px 20px;
+  border-top: 1px solid #f1f3f4;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.labels-done-btn {
+  background: transparent;
+  border: none;
+  color: #202124;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 6px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.labels-done-btn:hover {
+  background: #f1f3f4;
+}

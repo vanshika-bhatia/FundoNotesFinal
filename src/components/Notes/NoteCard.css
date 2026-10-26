@@ -1,0 +1,193 @@
+.note-card {
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  padding: 14px 16px;
+  position: relative;
+  cursor: default;
+  transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.15s;
+  display: flex;
+  flex-direction: column;
+  min-height: 110px;
+  box-sizing: border-box;
+}
+
+.note-card:hover {
+  box-shadow: 0 2px 8px rgba(60, 64, 67, 0.25);
+}
+
+.note-card.grid-mode {
+  width: 100%;
+}
+
+.note-card.list-mode {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.card-pin-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #5f6368;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.note-card:hover .card-pin-btn,
+.card-pin-btn.pinned {
+  opacity: 1;
+}
+
+.card-pin-btn.pinned {
+  color: #202124;
+}
+
+.card-pin-btn:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.note-card-title {
+  margin: 0 28px 8px 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #202124;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.note-card-desc {
+  margin: 0 0 12px 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #3c4043;
+  white-space: pre-wrap;
+  word-break: break-word;
+  flex: 1;
+}
+
+.note-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  background: rgba(0, 0, 0, 0.06);
+  padding: 2px 8px;
+  border-radius: 12px;
+  color: #3c4043;
+}
+
+.badge-remove {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  color: #5f6368;
+}
+
+.badge-remove:hover {
+  color: #202124;
+}
+
+.collaborator-avatars-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.collaborator-avatars-row:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.card-collab-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1a73e8;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  overflow: hidden;
+}
+
+.card-collab-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-collab-more {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #5f6368;
+}
+
+.note-card-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.note-card:hover .note-card-toolbar {
+  opacity: 1;
+}
+
+.card-action-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #5f6368;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.card-action-btn:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: #202124;
+}
+
+.card-action-btn.danger:hover {
+  color: #d93025;
+}
+
+.trash-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}

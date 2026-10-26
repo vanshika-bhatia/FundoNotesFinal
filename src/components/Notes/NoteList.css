@@ -1,0 +1,93 @@
+.note-list-wrapper {
+  padding: 16px 24px 64px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.trash-banner {
+  background: #f1f3f4;
+  padding: 10px 16px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  font-size: 0.88rem;
+  color: #3c4043;
+}
+
+.empty-trash-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid #dadce0;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  color: #d93025;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.empty-trash-btn:hover {
+  background: #fce8e6;
+  border-color: #fce8e6;
+}
+
+.notes-section-header {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #5f6368;
+  letter-spacing: 0.8px;
+  margin: 24px 0 12px 10px;
+}
+
+.notes-grid {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.notes-grid.grid-view {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.notes-grid.list-view {
+  grid-template-columns: 1fr;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.empty-state-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  color: #bdc1c6;
+  margin-bottom: 16px;
+}
+
+.empty-state-card h3 {
+  margin: 0 0 8px 0;
+  color: #5f6368;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.empty-state-card p {
+  margin: 0;
+  color: #80868b;
+  font-size: 0.9rem;
+}
+
+.empty-lead-text {
+  font-size: 1.1rem !important;
+  color: #5f6368 !important;
+}

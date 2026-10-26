@@ -1,0 +1,146 @@
+.profiler-hud-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 290px;
+  background: #202124;
+  color: #e8eaed;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  z-index: 99999;
+  border: 1px solid #3c4043;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.profiler-hud-container.minimized {
+  width: 220px;
+}
+
+.profiler-hud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: #17181a;
+  border-bottom: 1px solid #303134;
+}
+
+.profiler-hud-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #8ab4f8;
+}
+
+.pulse-icon {
+  animation: pulseGlow 1.5s infinite;
+  color: #34a853;
+}
+
+.profiler-hud-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.hud-ctrl-btn {
+  background: transparent;
+  border: none;
+  color: #9aa0a6;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.hud-ctrl-btn:hover {
+  color: #ffffff;
+  background: #3c4043;
+}
+
+.hud-ctrl-btn.close {
+  font-size: 1.2rem;
+}
+
+.profiler-hud-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.hud-metric-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hud-label {
+  color: #9aa0a6;
+}
+
+.hud-value {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hud-value.target-id {
+  color: #fbbc04;
+  font-family: monospace;
+}
+
+.duration-val {
+  font-family: monospace;
+}
+
+.hud-badge {
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.phase-mount {
+  background: #188038;
+  color: #ffffff;
+}
+
+.phase-update {
+  background: #1a73e8;
+  color: #ffffff;
+}
+
+.phase-idle {
+  background: #5f6368;
+  color: #ffffff;
+}
+
+.hud-status-strip {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid #303134;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: #bdc1c6;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+@keyframes pulseGlow {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
