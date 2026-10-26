@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "npm",
+      "script": "dev",
+      "problemMatcher": [],
+      "label": "npm: dev (Start FundooNotes)",
+      "detail": "Starts the Vite development server on http://localhost:3000",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "type": "npm",
+      "script": "test",
+      "problemMatcher": ["$jest-match"],
+      "label": "npm: test (Run Jest & Enzyme)",
+      "detail": "Executes all unit test suites using Jest and Enzyme",
+      "group": "test"
+    },
+    {
+      "type": "npm",
+      "script": "build",
+      "problemMatcher": [],
+      "label": "npm: build (Production Build)",
+      "detail": "Builds the production bundle into dist/"
+    }
+  ]
+}
